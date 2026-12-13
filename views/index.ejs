@@ -2,17 +2,41 @@
 <html lang="en">
 
 <head>
+    <!-- Website Header -->
     <%- include('partials/head.ejs') %>
 </head>
 
 <body>
+
+    <!-- Navigation Menu added-->
     <%- include('partials/nav.ejs') %>
 
-    <main>
-        <h1>Hello World</h1>
+    <main class="container mt-5">
+
+        <section class="text-center">
+
+            <!-- Welcome Message -->
+            <h1>Welcome to LeisureNest</h1>
+
+            <!-- Website message to the users -->
+             <p class="lead">
+                Create and organize your personal book collection!
+             </p>
+
+             <!-- Book Search -->
+              <div class="mt-5">
+                <input type="text"
+                         id="bookSearch"
+                         class="form-control"
+                         placeholder="Search for book(s)...">
+              </div>
+        </section>
     </main>
 
+    <!-- Footer added -->
     <%- include('partials/footer.ejs') %>
-</body>
 
+</body>
 </html>
+
+
