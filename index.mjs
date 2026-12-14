@@ -1,5 +1,6 @@
 import express from 'express';
 import mysql from 'mysql2/promise';
+import "dotenv/config";
 
 const app = express();
 
@@ -15,15 +16,27 @@ const pool = mysql.createPool({
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME,
+    port: process.env.DB_PORT,
     connectionLimit: 10,
-    waitForConnections: true
+    waitForConnections: true,
 });
 
-// Routes
+
+// Webpage Routes starting from here!!
+// Homepage
 app.get('/', async (req, res) => {
     res.render("index")
 });
 
+// Displaying Add Book Page
+app.get("/books/add", async (req,res) => {
+
+    res.render("addBook");
+});
+
+
+
+// For Database Error
 app.get("/dbTest", async(req, res) => {
    try {
         const [rows] = await pool.query("SELECT CURDATE()");
@@ -34,6 +47,8 @@ app.get("/dbTest", async(req, res) => {
     }
 }); // dbTest
 
+
+//Web Host
 app.listen(3000, () => {
     console.log(`Server running at http://localhost:3000`);
 });
