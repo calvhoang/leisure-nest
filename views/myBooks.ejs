@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <%- include("partials/head.ejs") %>
+
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <%- include("partials/nav.ejs") %>
+
+    <main class="container mt-5">
+
+        <!-- Page Heading -->
+        <h1 class="text-center">My Book Collection</h1>
+
+        <p class="text-center">
+            View and manage your personal book collection.
+        </p>
+
+
+        <!-- Search and Filter -->
+        <div class="row mt-4">
+
+            <!-- Search for Books -->
+            <div class="col-md-8">
+
+                <label for="collectionSearch" class="form-label">
+                    Search My Books:
+                </label>
+
+                <input type="text"
+                       id="collectionSearch"
+                       class="form-control"
+                       placeholder="Search by Title...">
+
+            </div>
+
+
+            <!-- Filter by Reading Status -->
+            <div class="col-md-4">
+
+                <label for="statusFilter" class="form-label">
+                    Filter By Status:
+                </label>
+
+                <select id="statusFilter" class="form-select">
+
+                    <option value="all">All Books</option>
+                    <option value="want-to-read">Want to Read</option>
+                    <option value="currently-reading">Currently Reading</option>
+                    <option value="completed">Completed</option>
+                    <option value="dropped">Dropped</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <!-- Book Collection -->
+        <div class="row mt-5">
+
+            <!-- Temporary Sample Book Card -->
+            <div class="col-md-4 book-item"
+                 data-status="currently-reading">
+
+                <div class="card">
+
+                    <div class="card-body text-center">
+
+                        <h3 class="card-title">
+                            Sample Book
+                        </h3>
+
+                        <p class="card-text">
+                            Reading Status: Currently Reading
+                        </p>
+
+                        <p class="card-text">
+                            Rating: 7/10
+                        </p>
+
+                        <a href="#" class="btn btn-primary">
+                            Edit Book
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- Footer -->
+    <%- include("partials/footer.ejs") %>
+
+
+    <!-- Client-Side JavaScript -->
+    <script src="/js/myBooks.js"></script>
+
+</body>
+
+</html>
