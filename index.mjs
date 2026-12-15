@@ -34,6 +34,12 @@ app.get("/books/add", async (req,res) => {
     res.render("addBook");
 });
 
+// Page for My Books
+app.get("/books/my", async function(req, res){
+
+    res.render("myBooks");
+});
+
 
 
 // For Database Error
