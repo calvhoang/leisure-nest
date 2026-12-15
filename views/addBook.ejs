@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>addBook</title>
+
+    <%- include("partials/head.ejs") %>
+
+</head>
+
+<body>
+
+    <%- include("partials/nav.ejs") %>
+
+        <main class="container mt-5">
+
+            <h1 class="text-center">Add Book</h1>
+
+
+            <form action="/books/add" method="POST" class="mt-4">
+
+                <!-- Book Title -->
+                <label for="title" class="form-label">Book Title:</label>
+
+                <input type="text" 
+                        id="title" 
+                        name="title"
+                        class="form-control"
+                        required>        
+
+                <br>
+                
+                <!-- Reading Status -->
+                <label for="status" class="form-label">Reading Status:</label>
+
+                <select id="status"
+                        name="status"
+                        class="form-select"
+                        required>
+                    
+                    <option value="want-to-read">Want to Read</option>
+                    <option value="currently-reading">Currently Reading</option>
+                    <option value="completed">Completed</option>
+                    <option value="dropped">Dropped</option>
+                
+                </select>
+                    
+
+                <br><br>
+
+                <!-- Rating the Book -->
+                <label class="form-label">Rating:</label>
+
+                <div>
+                <input type="radio" id="rating1" name="rating" value="1">
+                    <label for="rating1">1</label>
+
+                    <input type="radio" id="rating2" name="rating" value="2">
+                    <label for="rating2">2</label>
+
+                    <input type="radio" id="rating3" name="rating" value="3">
+                    <label for="rating3">3</label>
+
+                    <input type="radio" id="rating4" name="rating" value="4">
+                    <label for="rating4">4</label>
+
+                    <input type="radio" id="rating5" name="rating" value="5">
+                    <label for="rating5">5</label>
+
+                    <input type="radio" id="rating6" name="rating" value="6">
+                    <label for="rating6">6</label>
+
+                    <input type="radio" id="rating7" name="rating" value="7">
+                    <label for="rating7">7</label>
+
+                    <input type="radio" id="rating8" name="rating" value="8">
+                    <label for="rating8">8</label>
+
+                    <input type="radio" id="rating9" name="rating" value="9">
+                    <label for="rating9">9</label>
+
+                    <input type="radio" id="rating10" name="rating" value="10">
+                    <label for="rating0">10</label>
+
+                </div>
+
+                <br><br>
+
+                <!-- Favorite Book -->
+                <div class="form-check">
+
+                    <input type="checkbox"
+                            id="favorite"
+                            name="favorite"
+                            value="1"
+                            class="form-check-input">
+                    
+                    <label for="favorite" class="form-check-label">
+                        Add to Favorites
+                    </label>
+                </div>
+
+                <br><br>
+
+                <button type="submit" class="btn btn-primary">
+                    Save Book
+                </button>
+                    
+            </form>
+
+       
+
+    </main>
+
+    <%- include("partials/footer.ejs") %>
+
+</body>
+
+</html>
