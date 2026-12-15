@@ -14,12 +14,12 @@ CREATE TABLE users (
     user_id INT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(150) NOT NULL,
     email VARCHAR(150) NOT NULL,
-    password_hash VARCHAR(255) NOT NULL
+    password_hash VARCHAR(72) NOT NULL
 );
 
 -- Testing user for development
 INSERT INTO users (username, email, password_hash)
-VALUES ('demoUser', 'demo@leisurenest.com', 'demo');
+VALUES ('admin', 'demo@leisurenest.com', '$2a$10$kGYaF2N48qeaWdmpNmjZy./6zyIZnWitxBaRlNlxcwjxLexOg.REG');
 
 
 -- =========================================

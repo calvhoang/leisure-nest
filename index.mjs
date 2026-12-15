@@ -1,6 +1,8 @@
 import express from 'express';
 import mysql from 'mysql2/promise';
 import "dotenv/config";
+import bcrypt from 'bcrypt';
+import session from 'express-session';
 
 const app = express();
 
@@ -10,8 +12,16 @@ app.use(express.static('public'));
 // For Express to get values using POST method
 app.use(express.urlencoded({extended:true}));
 
-// Setting up database connection pool
-const pool = mysql.createPool({
+// Session Settings
+app.set('trust proxy', 1);
+app.use(session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: true
+}));
+
+// Setting up database connection
+const conn = mysql.createPool({
     host: process.env.DB_HOST,
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
@@ -21,38 +31,61 @@ const pool = mysql.createPool({
     waitForConnections: true,
 });
 
-
 // Webpage Routes starting from here!!
 // Homepage
 app.get('/', async (req, res) => {
-    res.render("index")
+    res.render('login')
+});
+
+// Login
+app.post('/login', async (req,res) => {
+    let username = req.body.username;
+    let password = req.body.password;
+    let passwordHash = "";
+
+    let sql = `SELECT *
+            FROM users
+            WHERE username = ?`;
+
+    const [rows] = await conn.query(sql, [username]);
+    if (rows.length > 0) {
+        passwordHash = rows[0].password_hash;
+    }
+
+    let match = await bcrypt.compare(password, passwordHash);
+    if (match) {
+        req.session.authenicated = true;
+        res.redirect('/home');
+    } else {
+        res.redirect('/');
+    }
+});
+
+app.get("/home", async (req,res) => {
+    if (req.session.authenicated) {
+        res.render("index");
+    } else {
+        res.redirect('/');
+    }
 });
 
 // Displaying Add Book Page
 app.get("/books/add", async (req,res) => {
-
-    res.render("addBook");
+    if (req.session.authenicated) {
+        res.render("addBook");
+    } else {
+        res.redirect('/');
+    }
 });
 
 // Page for My Books
 app.get("/books/my", async function(req, res){
-
-    res.render("myBooks");
-});
-
-
-
-// For Database Error
-app.get("/dbTest", async(req, res) => {
-   try {
-        const [rows] = await pool.query("SELECT CURDATE()");
-        res.send(rows);
-    } catch (err) {
-        console.error("Database error:", err);
-        res.status(500).send("Database error");
+    if (req.session.authenicated) {
+        res.render("myBooks");
+    } else {
+        res.redirect('/');
     }
-}); // dbTest
-
+});
 
 //Web Host
 app.listen(3000, () => {

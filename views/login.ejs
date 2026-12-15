@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Website Header -->
+    <%- include('partials/head.ejs') %>
+</head>
+
+<body>
+    <header class="text-center">
+        <h1>LeisureNest</h1>
+    </header>
+
+    <main class="container col-11 md:col-3 mt-5">
+        <section>
+            <form action="/login" method="POST" class="vstack gap-4">
+                <div>
+                    Username:
+                    <input type="text" name="username" class="form-control">
+                </div>
+                <div>
+                    Password:
+                    <input type="password" name="password" class="form-control">
+                </div>
+                <button class="btn-solid d-block mx-auto">Login</button>
+            </form>
+            <!-- <button class="btn-solid d-block mx-auto">Signup</button> -->
+        </section>
+    </main>
+
+    <!-- Footer added -->
+    <%- include('partials/footer.ejs') %>
+
+</body>
+
+</html>
