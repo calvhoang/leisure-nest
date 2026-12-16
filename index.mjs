@@ -87,6 +87,16 @@ app.get("/books/my", async function(req, res){
     }
 });
 
+// Display for Edit Book Page from My Books
+app.get("/books/edit", async function(req,res) {
+
+    if(req.session.authenicated) {
+        res.render("editBook");
+    } else {
+        res.redirect("/");
+    }
+})
+
 //Web Host
 app.listen(3000, () => {
     console.log(`Server running at http://localhost:3000`);
