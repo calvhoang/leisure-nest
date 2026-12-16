@@ -95,7 +95,39 @@ app.get("/books/edit", async function(req,res) {
     } else {
         res.redirect("/");
     }
-})
+});
+
+// Display Sign Up Page
+app.get("/signup", async function(req,res) {
+    res.render("signup");
+});
+
+// For sign up page
+app.post("/signup", async function(req,res) {
+
+    let username = req.body.username;
+    let email = req.body.email;
+    let password = req.body.password;
+
+    // Storing Hash Password
+    let passwordHash = await bcrypt.hash(password, 10);
+
+    let sql = `INSERT INTO users
+                (username, email, password_hash)
+                VALUES (?,?,?)`;
+
+    let params = [
+        username,
+        email,
+        passwordHash
+    ];
+
+    await conn.query(sql, params);
+
+    res.redirect("/");
+
+});
+
 
 //Web Host
 app.listen(3000, () => {
