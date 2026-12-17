@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <%- include("partials/head.ejs") %>
+
+        <title>Sign Up</title>
+</head>
+
+<body>
+
+    <header class="text-center">
+        <h1>LeisureNest</h1>
+    </header>
+
+    <main class="container col-11 md md:col-4 mt-5">
+
+        <h2 class="text-center">Create Account</h2>
+
+        <form action="/signup" method="POST" class="vstack gap-4">
+
+            <!-- Add Username -->
+            <div>
+
+                <label for="username">Username:</label>
+
+                <input type="text" id="username" name="username" class="form-control" required>
+            </div>
+
+            <!-- Enter Email -->
+            <div>
+
+                <label for="email">Email:</label>
+
+                <input type="email" id="email" name="email" class="form-control" required>
+            </div>
+
+            <!-- Enter Password -->
+            <div>
+
+                <label for="password">Password:</label>
+
+                <input type="password" id="password" name="password" class="form-control" required>
+            </div>
+
+            <!-- Create Account Button -->
+            <button type="submit" class="btn-solid d-block mx-auto">
+                Create Account
+            </button>
+
+        </form>
+
+        <br>
+
+        <!-- Back to Login Page -->
+        <div class="text-center">
+
+            <a href="/">
+                Back to Login
+            </a>
+
+        </div>
+
+    </main>
+
+    <%- include("partials/footer.ejs") %>
+
+</body>
+
+</html>

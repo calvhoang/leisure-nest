@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <%- include("partials/head.ejs") %>
+
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <%- include("partials/nav.ejs") %>
+
+        <main class="container mt-5">
+
+            <h1 class="text-center">Edit Book</h1>
+
+            <p class="text-center">
+                Update your book information.
+            </p>
+
+            <form class="mt-4">
+
+                <!-- Book Title -->
+                <label for="editTitle" class="form-label">
+                    Book Title:
+                </label>
+
+                <input type="text" id="editTitle" name="title" class="form-control" value="Sample Book" required>
+
+                <br>
+
+                <!-- Reading Status -->
+                <label for="editStatus" class="form-label">
+                    Reading Status:
+                </label>
+
+                <select id="editStatus" name="status" class="form-select">
+
+                    <option value="want-to-read">Want to Read</option>
+
+                    <option value="currently-reading" selected>
+                        Currently Reading
+                    </option>
+
+                    <option value="completed">Completed</option>
+                    <option value="dropped">Dropped</option>
+
+                </select>
+
+                <br>
+
+                <!-- Date Started -->
+                <label for="dateStarted" class="form-label">
+                    Date Started:
+                </label>
+
+                <input type="date" id="dateStarted" name="dateStarted" class="form-control">
+                <br>
+
+                <!-- Date Finished -->
+                <label for="dateFinished" class="form-label">
+                    Date Finished:
+                </label>
+
+                <input type="date" id="dateFinished" name="dateFinished" class="form-control">
+
+                <br>
+
+                <!-- Rating Book -->
+                <label class="form-label">
+                    Rating:
+                </label>
+
+                <!-- Rating Options -->
+                <div>
+                    <input type="radio" id="editRating1" name="rating" value="1">
+                    <label for="editRating1">1</label>
+
+                    <input type="radio" id="editRating2" name="rating" value="2">
+                    <label for="editRating2">2</label>
+
+                    <input type="radio" id="editRating3" name="rating" value="3">
+                    <label for="editRating3">3</label>
+
+                    <input type="radio" id="editRating4" name="rating" value="4">
+                    <label for="editRating4">4</label>
+
+                    <input type="radio" id="editRating5" name="rating" value="5">
+                    <label for="editRating5">5</label>
+
+                    <input type="radio" id="editRating6" name="rating" value="6">
+                    <label for="editRating6">6</label>
+
+                    <!-- This one is checked automatically for demo -->
+                    <input type="radio" id="editRating7" name="rating" value="7" checked>
+                    <label for="editRating7">7</label>
+
+                    <input type="radio" id="editRating8" name="rating" value="8">
+                    <label for="editRating8">8</label>
+
+                    <input type="radio" id="editRating9" name="rating" value="9">
+                    <label for="editRating9">9</label>
+
+                    <input type="radio" id="editRating10" name="rating" value="10">
+                    <label for="editRating10">10</label>
+
+                </div>
+
+                <br><br>
+
+                <!-- Favorite Book -->
+                <div class="form-check">
+
+                    <input type="checkbox"
+                            id="editFavorite"
+                            name="favorite"
+                            value="1"
+                            class="form-check-input"
+                            checked>
+                    
+                    <label for="editFavorite" class="form-check-label">
+                        Add to Favorites
+                    </label>
+
+                </div>
+
+                <br><br>
+
+                <!-- Update Button -->
+                <button type="submit" class="btn btn-primary">
+                    Update Book
+                </button>
+
+            </form>
+
+        </main>
+
+        <!-- Footer -->
+        <%- include("partials/footer.ejs") %>
+
+</body>
+
+</html>
