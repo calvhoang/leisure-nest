@@ -289,14 +289,114 @@ app.post("/books/add", async (req, res) => {
     }
 });
 
-// Display for Edit Book Page from My Books
-app.get("/books/edit", async function(req,res) {
 
-    if(req.session.authenticated) {
-        res.render("editBook");
-    } else {
-        res.redirect("/");
+
+// Display selected book on Edit Book page
+app.get("/books/edit/:id", async function(req, res) {
+
+    // Make sure user is logged in
+    if (!req.session.authenticated || !req.session.user_id) {
+        return res.redirect("/");
     }
+
+    const userBookId = req.params.id;
+    const userId = req.session.user_id;
+
+    try {
+
+        // Get selected book and user's collection information
+        const sql = `
+            SELECT
+                ub.user_book_id,
+                ub.status,
+                ub.rating,
+                ub.favorite,
+                ub.date_started,
+                ub.date_finished,
+                b.title
+            FROM user_books ub
+            JOIN books b
+                ON ub.book_id = b.book_id
+            WHERE ub.user_book_id = ?
+            AND ub.user_id = ?
+        `;
+
+        const [rows] = await conn.query(sql, [
+            userBookId,
+            userId
+        ]);
+
+        // Book does not belong to this user or does not exist
+        if (rows.length === 0) {
+            return res.redirect("/books/my");
+        }
+
+        // Display pre-filled Edit Book page
+        res.render("editBook", {
+            book: rows[0]
+        });
+
+    } catch (error) {
+
+        console.error(error);
+        res.status(500).send("Unable to load book.");
+
+    }
+
+});
+
+
+// Update selected book entry
+app.post("/books/edit/:id", async function(req, res) {
+
+    // Make sure user is logged in
+    if (!req.session.authenticated || !req.session.user_id) {
+        return res.redirect("/");
+    }
+
+    const userBookId = req.params.id;
+    const userId = req.session.user_id;
+
+    // Get updated form values
+    const status = req.body.status;
+    const rating = req.body.rating;
+    const favorite = req.body.favorite === "1" ? 1 : 0;
+    const dateStarted = req.body.dateStarted || null;
+    const dateFinished = req.body.dateFinished || null;
+
+    try {
+
+        const sql = `
+            UPDATE user_books
+            SET status = ?,
+                rating = ?,
+                favorite = ?,
+                date_started = ?,
+                date_finished = ?
+            WHERE user_book_id = ?
+            AND user_id = ?
+        `;
+
+        await conn.query(sql, [
+            status,
+            rating ? Number(rating) : null,
+            favorite,
+            dateStarted,
+            dateFinished,
+            userBookId,
+            userId
+        ]);
+
+        // Return to My Books after updating
+        res.redirect("/books/my");
+
+    } catch (error) {
+
+        console.error(error);
+        res.status(500).send("Unable to update book.");
+
+    }
+
 });
 
 // Display Sign Up Page
