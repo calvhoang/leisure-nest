@@ -65,36 +65,48 @@
         <!-- Book Collection -->
         <div class="row mt-5">
 
-            <!-- Temporary Sample Book Card -->
-            <div class="col-md-4 book-item"
-                 data-status="currently-reading">
+            <% books.forEach(book => { %>
+                <div class="col-md-4 book-item"
+                    data-status="<%= book.status %>">
 
-                <div class="card">
+                    <div class="card">
 
-                    <div class="card-body text-center">
+                        <div class="card-body text-center">
 
-                        <h3 class="card-title">
-                            Sample Book
-                        </h3>
+                            <h3 class="card-title">
+                                <%= book.title %>
+                            </h3>
 
-                        <p class="card-text">
-                            Reading Status: Currently Reading
-                        </p>
+                            <p class="card-text">
+                                Author: <%= book.author %>
+                            </p>
 
-                        <p class="card-text">
-                            Rating: 7/10
-                        </p>
+                            <p class="card-text">
+                                Reading Status: <%= book.status %>
+                            </p>
 
-                        <a href="/books/edit" class="btn btn-primary">
-                            Edit Book
-                        </a>
+                            <p class="card-text">
+                                Rating: <%= book.rating ?? "You have not rated this book yet." %>/10
+                            </p>
+
+                            <% if (book.favorite) { %>
+                                <p class="card-text">
+                                    Favorite!
+                                </p>
+                           <% } %>
+
+                           <a href="/books/edit" class="btn btn-primary">
+                                Edit Entry
+                           </a>
+
+                        </div>
 
                     </div>
-
+                
                 </div>
+            <% }); %>
 
-            </div>
-
+            
         </div>
 
     </main>
