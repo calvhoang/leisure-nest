@@ -153,10 +153,38 @@ app.get("/books/search", async (req,res) => {
 
 // Page for My Books
 app.get("/books/my", async function(req, res){
-    if (req.session.authenticated) {
-        res.render("myBooks");
-    } else {
-        res.redirect('/');
+    if (!req.session.authenticated || !req.session.user_id) {
+        return res.redirect("/");
+    } 
+
+    try {
+        const sql = `
+        SELECT
+            ub.user_book_id,
+            ub.status,
+            ub.rating,
+            ub.favorite,
+            ub.date_added,
+            b.book_id,
+            b.google_books_id,
+            b.title,
+            b.author,
+            b.isbn,
+            b.description,
+            b.published_date,
+            b.page_count
+        FROM user_books ub
+        JOIN books b
+            ON ub.book_id = b.book_id
+        WHERE ub.user_id = ?
+        ORDER BY ub.date_added DESC, ub.user_book_id DESC`;
+
+        const [books] = await conn.query(sql, [req.session.user_id]);
+
+        res.render("myBooks", {books: books});
+    } catch (error) {
+        console.error(error);
+        res.status(500).send("Error loading my books list.")
     }
 });
 
@@ -264,7 +292,7 @@ app.post("/books/add", async (req, res) => {
 // Display for Edit Book Page from My Books
 app.get("/books/edit", async function(req,res) {
 
-    if(req.session.authenicated) {
+    if(req.session.authenticated) {
         res.render("editBook");
     } else {
         res.redirect("/");
