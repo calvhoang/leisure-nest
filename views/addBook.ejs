@@ -19,9 +19,9 @@
             <h1 class="text-center">Add Book</h1>
 
 
-            <form action="/books/add" method="POST" class="mt-4">
+            <form action="/books/search" method="GET" class="mt-4">
 
-                <!-- Book Title -->
+                <!-- Book Title and Author -->
                 <label for="title" class="form-label">Book Title:</label>
 
                 <input type="text" 
@@ -31,6 +31,82 @@
                         required>        
 
                 <br>
+
+                <label for="author" class="form-label">Book Author</label>
+
+                <input type="text" 
+                        id="author" 
+                        name="author"
+                        class="form-control"
+                        required> 
+                
+                <br>
+
+                <button type="submit" class="btn btn-secondary mt-3">
+                    Search Books
+                </button>
+
+            </form>
+
+            <form action="/books/add" method="POST" class="mt-4">
+
+            <% if (books.length > 0) { %>
+                <h2 class="mt-5">Search Results</h2>
+
+                <% books.forEach(book => { %>
+
+                    <div class="card mt-3 p-3">
+                        <h3><%= book.title %></h3>
+
+                        <p>
+                            <strong>Author:</strong>
+                            <%= book.author %>
+                        </p>
+
+                        <% if (book.isbn) { %>
+                        <p>
+                            <strong>ISBN:</strong>
+                            <%= book.isbn %>
+                        </p>
+                    <% } %>
+
+                        <% if (book.publishedDate) { %>
+                        <p>
+                            <strong>Published:</strong>
+                            <%= book.publishedDate %>
+                        </p>
+                    <% } %>
+
+                    <% if (book.pageCount) { %>
+                        <p>
+                            <strong>Pages:</strong>
+                            <%= book.pageCount %>
+                        </p>
+                    <% } %>
+
+                    <!--Book Selection-->
+                    <div class="form-check mt-3">
+
+                        <input type="radio"
+                        class="form-check-input"
+                        id="book-<%= book.googleBooksId %>"
+                        name="selectedBookId"
+                        value="<%= book.googleBooksId %>"
+                        required>
+
+                        <label class ="form-check-label"
+                            for="book-<%= book.googleBooksId %>">
+                        Select This Book</label>
+                    </div>
+
+                    </div>
+                
+                <% }); %>
+            <% } else if (searchTitle) { %>
+
+                <p class="mt-4">No matching books found.</p>
+
+            <% } %>
                 
                 <!-- Reading Status -->
                 <label for="status" class="form-label">Reading Status:</label>
@@ -109,8 +185,6 @@
                 </button>
                     
             </form>
-
-       
 
     </main>
 
