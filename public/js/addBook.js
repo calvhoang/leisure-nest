@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", function() {
     console.log("Add Book JavaScript Loaded!");
 
     // Get Add Book form
-    const addBookForm = document.querySelector("form");
+    const addBookForm = document.querySelector('form[action="/books/add"]');
 
     // Get input for Book Title
     const titleInput = document.querySelector("#title");
