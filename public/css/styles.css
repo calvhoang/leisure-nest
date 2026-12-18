@@ -45,7 +45,7 @@ nav.navbar {
 /* Forms */
 form {
     background-color: white;
-    max-width: 520px;
+    max-width: 550px;
     margin: 0 auto;
     padding: 25px;
 }
@@ -97,6 +97,21 @@ label,
     border: 1px solid #dddddd;
     border-top: 4px solid #9b2226;
     border-radius: 8px;
+}
+
+.book-card-content {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.book-cover-box img {
+    width: 115px;
+    border-radius: 4px;
+}
+
+.book-info-box {
+    flex: 1;
 }
 
 footer {

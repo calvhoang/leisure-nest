@@ -56,6 +56,15 @@
                 <% books.forEach(book => { %>
 
                     <div class="card mt-3 p-3">
+                        <div class="book-card-content">
+
+                        <% if (book.thumbnail) { %>
+                            <div class="book-cover-box">
+                                <img src="<%= book.thumbnail %>" alt="Cover of <%= book.title %>">
+                            </div>
+                        <% } %>
+
+                        <div class="book-info-box">
                         <h3><%= book.title %></h3>
 
                         <p>
@@ -96,9 +105,11 @@
 
                         <label class ="form-check-label"
                             for="book-<%= book.googleBooksId %>">
-                        Select This Book</label>
+                        Select This Book
+                        </label>
                     </div>
-
+                    </div>
+                    </div>
                     </div>
                 
                 <% }); %>
