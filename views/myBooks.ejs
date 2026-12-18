@@ -61,6 +61,24 @@
 
         </div>
 
+        <% if (searchTitle) { %>
+
+            <h2 class="mt-5">
+                LibriVox Results for <%= searchTitle %>
+            </h2>
+
+            <% audiobooks.forEach(audiobook => { %>
+                <p>
+                    <% audiobook.title %>
+                    <a href="<%= audiobook.librivoxUrl %>"
+                        target="_blank"
+                        rel="noopener">
+                        Listen from LibriVox
+                    </a>
+                </p>
+
+            <% }); %>
+        <% } %>
 
         <!-- Book Collection -->
         <div class="row mt-5">
@@ -94,10 +112,17 @@
                                     Favorite!
                                 </p>
                            <% } %>
-
-                           <a href="/books/edit" class="btn btn-primary">
+                        <div class="d-flex justify-content-center">
+                           <a href="/books/edit/<%= book.user_book_id %>" class="btn btn-primary">
                                 Edit Entry
                            </a>
+                           </div>
+                           
+                           <div class="d-flex justify-content-center">
+                            <a href="/books/my?librivoxTitle=<%= encodeURIComponent(book.title) %>" class="btn btn-secondary">
+                                Find Free Audiobook
+                           </a>
+                           </div>
 
                         </div>
 
