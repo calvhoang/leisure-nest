@@ -51,14 +51,21 @@ app.post('/login', async (req, res) => {
     if (rows.length > 0) {
         passwordHash = rows[0].password_hash;
     }
+    let match = false;
 
-    let match = await bcrypt.compare(password, passwordHash);
+    // Only compare password if the username exists
+    if (passwordHash) {
+        match = await bcrypt.compare(password, passwordHash);
+    }
+
     if (match) {
         req.session.authenticated = true;
-        //Records which user is logged in for later use.
+
+        // Records which user is logged in for later use
         req.session.user_id = rows[0].user_id;
 
         res.redirect('/home');
+
     } else {
         res.redirect('/');
     }
@@ -127,14 +134,17 @@ app.get("/books/search", async (req, res) => {
                 identifier => identifier.type === "ISBN_10"
             )?.identifier;
 
-<<<<<<< HEAD
-            return {
-=======
-            const rawThumbnail = info.imageLinks?.thumbnail ?? info.imageLinks?.smallThumbnail ?? null;
-            const thumbnail = rawThumbnail ? rawThumbnail.replace("http://", "https://") : null;
+            const rawThumbnail =
+                info.imageLinks?.thumbnail ??
+                info.imageLinks?.smallThumbnail ??
+                null;
 
-            return{
->>>>>>> origin/main
+            const thumbnail =
+                rawThumbnail
+                    ? rawThumbnail.replace("http://", "https://")
+                    : null;
+
+            return {
                 googleBooksId: item.id,
                 title: info.title ?? "Unknown title",
                 author: info.authors?.join(", ") ?? "Unknown author",
