@@ -199,46 +199,43 @@ app.get("/books/my", async function (req, res) {
 
         const [books] = await conn.query(sql, [req.session.user_id]);
 
-        // LibriVox audiobook search
-        let audiobooks = [];
+        //librivox audio book search
+        let audiobooks=[];
 
-        if (req.query.librivoxTitle) {
+        if (req.query.librivoxTitle){
 
             let librivoxTitle = req.query.librivoxTitle;
 
-            // Remove extra "by Author" text from some Google Books titles
             if (librivoxTitle.includes(" by ")) {
                 librivoxTitle = librivoxTitle.split(" by ")[0];
             }
 
-            const librivoxUrl = new URL(
-                `https://librivox.org/api/feed/audiobooks/title/${encodeURIComponent("^" + librivoxTitle)}`
-            );
 
+                const librivoxUrl = new URL ("https://librivox.org/api/feed/audiobooks/");
+            
+
+            librivoxUrl.searchParams.set(
+                "title",
+                `^${librivoxTitle}`
+            );
             librivoxUrl.searchParams.set("format", "json");
-            librivoxUrl.searchParams.set("limit", "3");
+            librivoxUrl.searchParams.set("limit", 3);
 
             const librivoxResponse = await fetch(librivoxUrl);
 
-            if (librivoxResponse.ok) {
-
+            if (librivoxResponse.ok){
                 const librivoxData = await librivoxResponse.json();
 
                 audiobooks = (librivoxData.books ?? []).map(book => ({
                     title: book.title,
-                    authors: (book.authors ?? [])
-                        .map(author =>
-                            `${author.first_name} ${author.last_name}`
-                        )
-                        .join(", "),
+                    authors: (book.authors ?? []).map(author => `${author.first_name} ${author.last_name}`).join(", "),
                     duration: book.totaltime,
                     librivoxUrl: book.url_librivox
                 }));
-
             }
         }
 
-        res.render("myBooks", { books: books, audiobooks: audiobooks, searchTitle: req.query.librivoxTitle || "" });
+        res.render("myBooks", {books: books, audiobooks: audiobooks, searchTitle: req.query.librivoxTitle || ""});
     } catch (error) {
         console.error(error);
         res.status(500).send("Error loading my books list.")

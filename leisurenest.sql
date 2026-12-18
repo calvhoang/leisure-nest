@@ -31,6 +31,7 @@ CREATE TABLE books (
     google_books_id VARCHAR(100),
     isbn VARCHAR(20),
     title VARCHAR(255) NOT NULL,
+    author VARCHAR(255) DEFAULT NULL,
     description TEXT,
     published_date VARCHAR(50),
     page_count INT
