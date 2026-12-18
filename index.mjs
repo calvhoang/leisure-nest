@@ -185,7 +185,35 @@ app.get("/books/my", async function(req, res){
 
         const [books] = await conn.query(sql, [req.session.user_id]);
 
-        res.render("myBooks", {books: books});
+        //librivox audio book search
+        let audiobooks=[];
+
+        if (req.query.librivoxTitle){
+                const librivoxUrl = new URL ("https://librivox.org/api/feed/audiobooks/");
+            
+
+            librivoxUrl.searchParams.set(
+                "title",
+                `^${req.query.librivoxTitle}`
+            );
+            librivoxUrl.searchParams.set("format", "json");
+            librivoxUrl.searchParams.set("limit", 3);
+
+            const librivoxResponse = await fetch(librivoxUrl);
+
+            if (librivoxResponse.ok){
+                const librivoxData = await librivoxResponse.json();
+
+                audiobooks = (librivoxData.books ?? []).map(book => ({
+                    title: book.title,
+                    authors: (book.authors ?? []).map(author => `${author.first_name} ${author.last_name}`).join(", "),
+                    duration: book.totaltime,
+                    librivoxUrl: book.url_librivox
+                }));
+            }
+        }
+
+        res.render("myBooks", {books: books, audiobooks: audiobooks, searchTitle: req.query.librivoxTitle || ""});
     } catch (error) {
         console.error(error);
         res.status(500).send("Error loading my books list.")

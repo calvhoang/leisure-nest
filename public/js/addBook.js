@@ -7,8 +7,6 @@ document.addEventListener("DOMContentLoaded", function() {
     // Get Add Book form
     const addBookForm = document.querySelector('form[action="/books/add"]');
 
-    // Get input for Book Title
-    const titleInput = document.querySelector("#title");
 
     // Validating form before submission
     addBookForm.addEventListener("submit", function(event) {
@@ -19,15 +17,6 @@ document.addEventListener("DOMContentLoaded", function() {
         // Get selected Rating
         const selectedRating = document.querySelector('input[name="rating"]:checked');
 
-        // To check if title is blank
-        if (title === "") {
-
-            event.preventDefault();
-            alert("Book title is empty. Please Enter a book title.");
-            titleInput.focus();
-            return;
-
-        }
 
         // Check is user selected a rating
         if (selectedRating === null) {
