@@ -127,11 +127,19 @@ app.get("/books/search", async (req, res) => {
                 identifier => identifier.type === "ISBN_10"
             )?.identifier;
 
+<<<<<<< HEAD
             return {
+=======
+            const rawThumbnail = info.imageLinks?.thumbnail ?? info.imageLinks?.smallThumbnail ?? null;
+            const thumbnail = rawThumbnail ? rawThumbnail.replace("http://", "https://") : null;
+
+            return{
+>>>>>>> origin/main
                 googleBooksId: item.id,
                 title: info.title ?? "Unknown title",
                 author: info.authors?.join(", ") ?? "Unknown author",
                 isbn: isbn13 ?? isbn10 ?? null,
+                thumbnail: thumbnail,
                 description: info.description ?? "",
                 publishedDate: info.publishedDate ?? "",
                 pageCount: info.pageCount ?? null
