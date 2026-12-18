@@ -10,7 +10,7 @@ app.set('view engine', 'ejs');
 app.use(express.static('public'));
 
 // For Express to get values using POST method
-app.use(express.urlencoded({extended:true}));
+app.use(express.urlencoded({ extended: true }));
 
 // Session Settings
 app.set('trust proxy', 1);
@@ -38,7 +38,7 @@ app.get('/', async (req, res) => {
 });
 
 // Login
-app.post('/login', async (req,res) => {
+app.post('/login', async (req, res) => {
     let username = req.body.username;
     let password = req.body.password;
     let passwordHash = "";
@@ -64,7 +64,7 @@ app.post('/login', async (req,res) => {
     }
 });
 
-app.get("/home", async (req,res) => {
+app.get("/home", async (req, res) => {
     if (req.session.authenticated) {
         res.render("index");
     } else {
@@ -73,9 +73,9 @@ app.get("/home", async (req,res) => {
 });
 
 // Displaying Add Book Page
-app.get("/books/add", async (req,res) => {
+app.get("/books/add", async (req, res) => {
     if (req.session.authenticated) {
-        res.render("addBook",{
+        res.render("addBook", {
             books: [],
             searchTitle: "",
             searchAuthor: ""
@@ -86,9 +86,9 @@ app.get("/books/add", async (req,res) => {
 });
 
 //searching the API for a book
-app.get("/books/search", async (req,res) => {
+app.get("/books/search", async (req, res) => {
 
-    const {title, author} = req.query;
+    const { title, author } = req.query;
 
     if (!title || !author) {
         return res.status(400).send("Book title and author are required.");
@@ -127,10 +127,14 @@ app.get("/books/search", async (req,res) => {
                 identifier => identifier.type === "ISBN_10"
             )?.identifier;
 
+<<<<<<< HEAD
+            return {
+=======
             const rawThumbnail = info.imageLinks?.thumbnail ?? info.imageLinks?.smallThumbnail ?? null;
             const thumbnail = rawThumbnail ? rawThumbnail.replace("http://", "https://") : null;
 
             return{
+>>>>>>> origin/main
                 googleBooksId: item.id,
                 title: info.title ?? "Unknown title",
                 author: info.authors?.join(", ") ?? "Unknown author",
@@ -144,9 +148,9 @@ app.get("/books/search", async (req,res) => {
 
         res.render("addBook", {
             books: books,
-        searchTitle: title,
-    searchAuthor: author
-});
+            searchTitle: title,
+            searchAuthor: author
+        });
 
     } catch (error) {
         console.error(error);
@@ -156,10 +160,10 @@ app.get("/books/search", async (req,res) => {
 });
 
 // Page for My Books
-app.get("/books/my", async function(req, res){
+app.get("/books/my", async function (req, res) {
     if (!req.session.authenticated || !req.session.user_id) {
         return res.redirect("/");
-    } 
+    }
 
     try {
         const sql = `
@@ -185,35 +189,46 @@ app.get("/books/my", async function(req, res){
 
         const [books] = await conn.query(sql, [req.session.user_id]);
 
-        //librivox audio book search
-        let audiobooks=[];
+        // LibriVox audiobook search
+        let audiobooks = [];
 
-        if (req.query.librivoxTitle){
-                const librivoxUrl = new URL ("https://librivox.org/api/feed/audiobooks/");
-            
+        if (req.query.librivoxTitle) {
 
-            librivoxUrl.searchParams.set(
-                "title",
-                `^${req.query.librivoxTitle}`
+            let librivoxTitle = req.query.librivoxTitle;
+
+            // Remove extra "by Author" text from some Google Books titles
+            if (librivoxTitle.includes(" by ")) {
+                librivoxTitle = librivoxTitle.split(" by ")[0];
+            }
+
+            const librivoxUrl = new URL(
+                `https://librivox.org/api/feed/audiobooks/title/${encodeURIComponent("^" + librivoxTitle)}`
             );
+
             librivoxUrl.searchParams.set("format", "json");
-            librivoxUrl.searchParams.set("limit", 3);
+            librivoxUrl.searchParams.set("limit", "3");
 
             const librivoxResponse = await fetch(librivoxUrl);
 
-            if (librivoxResponse.ok){
+            if (librivoxResponse.ok) {
+
                 const librivoxData = await librivoxResponse.json();
 
                 audiobooks = (librivoxData.books ?? []).map(book => ({
                     title: book.title,
-                    authors: (book.authors ?? []).map(author => `${author.first_name} ${author.last_name}`).join(", "),
+                    authors: (book.authors ?? [])
+                        .map(author =>
+                            `${author.first_name} ${author.last_name}`
+                        )
+                        .join(", "),
                     duration: book.totaltime,
                     librivoxUrl: book.url_librivox
                 }));
+
             }
         }
 
-        res.render("myBooks", {books: books, audiobooks: audiobooks, searchTitle: req.query.librivoxTitle || ""});
+        res.render("myBooks", { books: books, audiobooks: audiobooks, searchTitle: req.query.librivoxTitle || "" });
     } catch (error) {
         console.error(error);
         res.status(500).send("Error loading my books list.")
@@ -224,19 +239,19 @@ app.get("/books/my", async function(req, res){
 app.post("/books/add", async (req, res) => {
 
     //If a user is not logged in/authenticated return to home page
-    if (!req.session.authenticated || !req.session.user_id){
+    if (!req.session.authenticated || !req.session.user_id) {
         return res.redirect("/");
     }
 
-    const {selectedBookId, status, rating} = req.body;
+    const { selectedBookId, status, rating } = req.body;
     const favorite = req.body.favorite === "1" ? 1 : 0;
     const userId = req.session.user_id;
 
-    if (!selectedBookId || !status){
+    if (!selectedBookId || !status) {
         return res.status(400).send("A book and reading status are required.")
     }
 
-    try{
+    try {
         //checking if a book is already in the database
         const [existingBooks] = await conn.query(
             `SELECT book_id
@@ -247,11 +262,11 @@ app.post("/books/add", async (req, res) => {
 
         let bookId;
         //if a book already exists reuse its record
-        if (existingBooks.length > 0){
+        if (existingBooks.length > 0) {
             bookId = existingBooks[0].book_id;
 
-        //else get all the info and add the record
-        }else{
+            //else get all the info and add the record
+        } else {
             const googleUrl = new URL(
                 `https://www.googleapis.com/books/v1/volumes/${encodeURIComponent(selectedBookId)}`
             );
@@ -264,9 +279,9 @@ app.post("/books/add", async (req, res) => {
             const response = await fetch(googleUrl);
             const volume = await response.json();
 
-            if (!response.ok){
+            if (!response.ok) {
                 console.error(volume);
-                return resizeTo.status(response.status).send("Could not retrieve book info.");
+                return res.status(response.status).send("Could not retrieve book info.");
             }
 
             const info = volume.volumeInfo ?? {};
@@ -315,7 +330,7 @@ app.post("/books/add", async (req, res) => {
 
         res.redirect("/books/add");
 
-    } catch (error){
+    } catch (error) {
         console.error(error);
         res.status(500).send("Error saving book.")
     }
@@ -324,7 +339,7 @@ app.post("/books/add", async (req, res) => {
 
 
 // Display selected book on Edit Book page
-app.get("/books/edit/:id", async function(req, res) {
+app.get("/books/edit/:id", async function (req, res) {
 
     // Make sure user is logged in
     if (!req.session.authenticated || !req.session.user_id) {
@@ -379,7 +394,7 @@ app.get("/books/edit/:id", async function(req, res) {
 
 
 // Update selected book entry
-app.post("/books/edit/:id", async function(req, res) {
+app.post("/books/edit/:id", async function (req, res) {
 
     // Make sure user is logged in
     if (!req.session.authenticated || !req.session.user_id) {
@@ -432,12 +447,12 @@ app.post("/books/edit/:id", async function(req, res) {
 });
 
 // Display Sign Up Page
-app.get("/signup", async function(req,res) {
+app.get("/signup", async function (req, res) {
     res.render("signup");
 });
 
 // For sign up page
-app.post("/signup", async function(req,res) {
+app.post("/signup", async function (req, res) {
 
     let username = req.body.username;
     let email = req.body.email;

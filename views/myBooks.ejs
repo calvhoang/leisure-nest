@@ -15,7 +15,9 @@
     <main class="container mt-5">
 
         <!-- Page Heading -->
-        <h1 class="text-center">My Book Collection</h1>
+        <h1 class="text-center">
+            My Book Collection
+        </h1>
 
         <p class="text-center">
             View and manage your personal book collection.
@@ -49,11 +51,25 @@
 
                 <select id="statusFilter" class="form-select">
 
-                    <option value="all">All Books</option>
-                    <option value="want-to-read">Want to Read</option>
-                    <option value="currently-reading">Currently Reading</option>
-                    <option value="completed">Completed</option>
-                    <option value="dropped">Dropped</option>
+                    <option value="all">
+                        All Books
+                    </option>
+
+                    <option value="want-to-read">
+                        Want to Read
+                    </option>
+
+                    <option value="currently-reading">
+                        Currently Reading
+                    </option>
+
+                    <option value="completed">
+                        Completed
+                    </option>
+
+                    <option value="dropped">
+                        Dropped
+                    </option>
 
                 </select>
 
@@ -61,78 +77,153 @@
 
         </div>
 
+
+        <!-- LibriVox Results -->
         <% if (searchTitle) { %>
 
             <h2 class="mt-5">
                 LibriVox Results for <%= searchTitle %>
             </h2>
 
-            <% audiobooks.forEach(audiobook => { %>
-                <p>
-                    <% audiobook.title %>
-                    <a href="<%= audiobook.librivoxUrl %>"
-                        target="_blank"
-                        rel="noopener">
-                        Listen from LibriVox
-                    </a>
+
+            <% if (audiobooks.length > 0) { %>
+
+                <% audiobooks.forEach(audiobook => { %>
+
+                    <div class="card mt-3 p-3">
+
+                        <h3>
+                            <%= audiobook.title %>
+                        </h3>
+
+                        <p>
+                            Author: <%= audiobook.authors %>
+                        </p>
+
+
+                        <% if (audiobook.duration) { %>
+
+                            <p>
+                                Duration: <%= audiobook.duration %>
+                            </p>
+
+                        <% } %>
+
+
+                        <a href="<%= audiobook.librivoxUrl %>"
+                           target="_blank"
+                           rel="noopener"
+                           class="btn btn-secondary">
+
+                            Listen on LibriVox
+
+                        </a>
+
+                    </div>
+
+                <% }); %>
+
+
+            <% } else { %>
+
+                <p class="mt-3">
+                    No free LibriVox audiobook was found for this book.
                 </p>
 
-            <% }); %>
+            <% } %>
+
         <% } %>
+
 
         <!-- Book Collection -->
         <div class="row mt-5">
 
             <% books.forEach(book => { %>
+
                 <div class="col-md-4 book-item"
-                    data-status="<%= book.status %>">
+                     data-status="<%= book.status %>">
 
                     <div class="card">
 
                         <div class="card-body text-center">
 
+                            <!-- Book Title -->
                             <h3 class="card-title">
                                 <%= book.title %>
                             </h3>
 
+
+                            <!-- Author -->
                             <p class="card-text">
                                 Author: <%= book.author %>
                             </p>
 
+
+                            <!-- Reading Status -->
                             <p class="card-text">
                                 Reading Status: <%= book.status %>
                             </p>
 
+
+                            <!-- Rating -->
                             <p class="card-text">
-                                Rating: <%= book.rating ?? "You have not rated this book yet." %>/10
+
+                                <% if (book.rating) { %>
+
+                                    Rating: <%= book.rating %>/10
+
+                                <% } else { %>
+
+                                    You have not rated this book yet.
+
+                                <% } %>
+
                             </p>
 
+
+                            <!-- Favorite -->
                             <% if (book.favorite) { %>
+
                                 <p class="card-text">
                                     Favorite!
                                 </p>
-                           <% } %>
-                        <div class="d-flex justify-content-center">
 
-                           <a href="/books/edit/<%= book.user_book_id %>" class="btn btn-primary">
-                                Edit Entry
-                           </a>
-                           </div>
-                           
-                           <div class="d-flex justify-content-center">
-                            <a href="/books/my?librivoxTitle=<%= encodeURIComponent(book.title) %>" class="btn btn-secondary">
-                                Find Free Audiobook
-                           </a>
-                           </div>
+                            <% } %>
+
+
+                            <!-- Edit Entry -->
+                            <div class="d-flex justify-content-center mb-2">
+
+                                <a href="/books/edit/<%= book.user_book_id %>"
+                                   class="btn btn-primary">
+
+                                    Edit Entry
+
+                                </a>
+
+                            </div>
+
+
+                            <!-- LibriVox Search -->
+                            <div class="d-flex justify-content-center">
+
+                                <a href="/books/my?librivoxTitle=<%= encodeURIComponent(book.title) %>"
+                                   class="btn btn-secondary">
+
+                                    Find Free Audiobook
+
+                                </a>
+
+                            </div>
 
                         </div>
 
                     </div>
-                
+
                 </div>
+
             <% }); %>
 
-            
         </div>
 
     </main>
